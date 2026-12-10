@@ -47,7 +47,7 @@ fun DrawLetter(letter: Char) {
 }
 
 @Composable
-fun DrawSetCard(currentCard: SetCardData, onCardClicked: (Int) -> Unit) {
+fun DrawSetCard(currentCard: SetCardData, onCardClicked: () -> Unit) {
     val firstLetter: Char = if (currentCard.label.isNotEmpty()) {
         currentCard.label.first()
     } else {
@@ -60,7 +60,7 @@ fun DrawSetCard(currentCard: SetCardData, onCardClicked: (Int) -> Unit) {
             .fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(OptionColor),
-        onClick = { onCardClicked }
+        onClick = { onCardClicked() }
     ) {
         Row(
             modifier = Modifier.padding(12.dp),

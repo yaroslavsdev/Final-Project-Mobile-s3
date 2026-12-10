@@ -22,7 +22,7 @@ import com.example.myapplication.ui.screens.CommonViewModel
 @Composable
 fun MainScreen(
     onItemClicked: (Int) -> Unit,
-    viewModel: CommonViewModel = viewModel()
+    viewModel: CommonViewModel
 ) {
     Column(
         modifier = Modifier
@@ -40,8 +40,8 @@ fun MainScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        for (item in viewModel.sets.collectAsState().value) {
-            DrawSetCard(currentCard = item, onCardClicked = { onItemClicked })
+        viewModel.sets.collectAsState().value.forEachIndexed { id, item ->
+            DrawSetCard(currentCard = item, onCardClicked = { onItemClicked(id) })
         }
     }
 }

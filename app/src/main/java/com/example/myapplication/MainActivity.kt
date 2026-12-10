@@ -13,11 +13,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.myapplication.ui.screens.CommonViewModel
 import com.example.myapplication.ui.screens.editSet.EditSetScreen
 import com.example.myapplication.ui.screens.main.MainScreen
 import com.example.myapplication.ui.screens.showResult.ShowResultScreen
@@ -33,6 +35,8 @@ sealed class Routes(val route: String) {
 @Composable
 fun MainApplication() {
     val navController = rememberNavController()
+    val commonViewModel: CommonViewModel = viewModel()
+
     NavHost(
         navController = navController,
         startDestination = Routes.Main.route
@@ -42,7 +46,7 @@ fun MainApplication() {
             arguments = listOf(navArgument("cardId") { type = NavType.IntType })
         ) { stackEntry ->
             val cardId = stackEntry.arguments?.getInt("cardId") ?: 0
-            EditSetScreen(cardId)
+            EditSetScreen(cardId, commonViewModel)
         }
 
         composable(
@@ -50,12 +54,12 @@ fun MainApplication() {
             arguments = listOf(navArgument("cardId") { type = NavType.IntType })
         ) { stackEntry ->
             val cardId = stackEntry.arguments?.getInt("cardId") ?: 0
-            ShowResultScreen(cardId)
+            ShowResultScreen(cardId, commonViewModel)
         }
 
         composable(Routes.Main.route) {
             val onItemClicked = { id: Int -> navController.navigate(Routes.Edit.route + "/${id}") }
-            MainScreen(onItemClicked)
+            MainScreen(onItemClicked, commonViewModel)
         }
     }
 }
