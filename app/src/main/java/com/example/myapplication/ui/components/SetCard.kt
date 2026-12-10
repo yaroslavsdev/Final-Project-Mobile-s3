@@ -47,7 +47,7 @@ fun DrawLetter(letter: Char) {
 }
 
 @Composable
-fun DrawSetCard(currentCard: SetCardData) {
+fun DrawSetCard(currentCard: SetCardData, onCardClicked: (Int) -> Unit) {
     val firstLetter: Char = if (currentCard.label.isNotEmpty()) {
         currentCard.label.first()
     } else {
@@ -59,7 +59,8 @@ fun DrawSetCard(currentCard: SetCardData) {
             .padding(horizontal = 12.dp, vertical = 4.dp)
             .fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(OptionColor)
+        colors = CardDefaults.cardColors(OptionColor),
+        onClick = { onCardClicked }
     ) {
         Row(
             modifier = Modifier.padding(12.dp),
@@ -74,9 +75,7 @@ fun DrawSetCard(currentCard: SetCardData) {
                     text = currentCard.label,
                     color = Color.White,
                     fontSize = 18.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    fontWeight = FontWeight.SemiBold
                 )
 
                 Spacer(modifier = Modifier.height(4.dp))
@@ -96,5 +95,5 @@ fun DrawSetCard(currentCard: SetCardData) {
 fun Test() {
     val data: List<String> = listOf("Minecraft", "CS")
     val testCard = SetCardData("Во что поиграть?", data)
-    DrawSetCard(testCard)
+    DrawSetCard(testCard, {  })
 }

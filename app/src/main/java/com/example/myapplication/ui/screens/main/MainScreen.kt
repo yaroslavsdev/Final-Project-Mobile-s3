@@ -13,14 +13,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavHostController
 import com.example.myapplication.ui.components.DrawSetCard
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import com.example.myapplication.ui.screens.CommonViewModel
 
 @Composable
 fun MainScreen(
-    navController: NavHostController,
-    viewModel: MainScreenViewModel = viewModel()
+    onItemClicked: (Int) -> Unit,
+    viewModel: CommonViewModel = viewModel()
 ) {
     Column(
         modifier = Modifier
@@ -30,6 +32,8 @@ fun MainScreen(
     ) {
         Text(
             text = "Мои наборы",
+            color = Color(0xFFFFFFFF),
+            fontWeight = FontWeight.Bold,
             fontSize = 24.sp,
             modifier = Modifier.padding(horizontal = 12.dp)
         )
@@ -37,7 +41,7 @@ fun MainScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         for (item in viewModel.sets.collectAsState().value) {
-            DrawSetCard(currentCard = item, onCardClicked = {navController.navigate(/* TODO */)})
+            DrawSetCard(currentCard = item, onCardClicked = { onItemClicked })
         }
     }
 }

@@ -13,14 +13,51 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.myapplication.ui.screens.editSet.EditSetScreen
 import com.example.myapplication.ui.screens.main.MainScreen
+import com.example.myapplication.ui.screens.showResult.ShowResultScreen
+import com.example.myapplication.ui.theme.BackgroundColor
 import com.example.myapplication.ui.theme.MyApplicationTheme
+
+sealed class Routes(val route: String) {
+    object Main : Routes("main")
+    object Edit : Routes("edit")
+    object ShowResult : Routes("showResult")
+}
 
 @Composable
 fun MainApplication() {
     val navController = rememberNavController()
-    MainScreen(navController)
+    NavHost(
+        navController = navController,
+        startDestination = Routes.Main.route
+    ) {
+        composable(
+            Routes.Edit.route + "/{cardId}",
+            arguments = listOf(navArgument("cardId") { type = NavType.IntType })
+        ) { stackEntry ->
+            val cardId = stackEntry.arguments?.getInt("cardId") ?: 0
+            EditSetScreen(cardId)
+        }
+
+        composable(
+            Routes.ShowResult.route + "/{cardId}",
+            arguments = listOf(navArgument("cardId") { type = NavType.IntType })
+        ) { stackEntry ->
+            val cardId = stackEntry.arguments?.getInt("cardId") ?: 0
+            ShowResultScreen(cardId)
+        }
+
+        composable(Routes.Main.route) {
+            val onItemClicked = { id: Int -> navController.navigate(Routes.Edit.route + "/${id}") }
+            MainScreen(onItemClicked)
+        }
+    }
 }
 
 class MainActivity : ComponentActivity() {
@@ -29,7 +66,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MyApplicationTheme {
-                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                Surface(modifier = Modifier.fillMaxSize(), color = BackgroundColor) {
                     MainApplication()
                 }
             }
