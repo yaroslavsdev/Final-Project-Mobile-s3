@@ -41,12 +41,30 @@ fun MainApplication() {
         navController = navController,
         startDestination = Routes.Main.route
     ) {
+        composable(Routes.Main.route) {
+            MainScreen(
+                onItemClicked = { id ->
+                    navController.navigate(Routes.Edit.route + "/$id")
+                },
+                onCreateClicked = {
+                    val newId = commonViewModel.createNewSet()
+                    navController.navigate(Routes.Edit.route + "/$newId")
+                },
+                viewModel = commonViewModel
+            )
+        }
+
         composable(
             Routes.Edit.route + "/{cardId}",
             arguments = listOf(navArgument("cardId") { type = NavType.IntType })
         ) { stackEntry ->
             val cardId = stackEntry.arguments?.getInt("cardId") ?: 0
-            EditSetScreen(cardId, commonViewModel)
+            EditSetScreen(
+                cardId = cardId,
+                onBackClicked = { navController.popBackStack() },
+                onRandomClicked = { navController.navigate(Routes.ShowResult.route + "/$cardId") },
+                viewModel = commonViewModel
+            )
         }
 
         composable(
@@ -54,12 +72,13 @@ fun MainApplication() {
             arguments = listOf(navArgument("cardId") { type = NavType.IntType })
         ) { stackEntry ->
             val cardId = stackEntry.arguments?.getInt("cardId") ?: 0
-            ShowResultScreen(cardId, commonViewModel)
-        }
-
-        composable(Routes.Main.route) {
-            val onItemClicked = { id: Int -> navController.navigate(Routes.Edit.route + "/${id}") }
-            MainScreen(onItemClicked, commonViewModel)
+            ShowResultScreen(
+                cardId = cardId,
+                onBackToList = {
+                    navController.popBackStack(Routes.Main.route, inclusive = false)
+                },
+                viewModel = commonViewModel
+            )
         }
     }
 }

@@ -93,7 +93,7 @@ fun DrawSetCard(currentCard: SetCardData, onCardClicked: () -> Unit) {
 @Composable
 @Preview(showBackground = true, showSystemUi = true)
 fun Test() {
-    val data: List<String> = listOf("Minecraft", "CS")
+    val data: List<String> = listOf("Minecraft", "Лучше сделать дз по геометрии")
     val testCard = SetCardData("Во что поиграть?", data)
     DrawSetCard(testCard, {  })
 }
