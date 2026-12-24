@@ -3,6 +3,7 @@ package com.example.myapplication.ui.screens.showResult
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
@@ -15,6 +16,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.myapplication.ui.screens.CommonViewModel
+import com.example.myapplication.ui.theme.MainColor
 import com.example.myapplication.ui.theme.OptionColor
 
 @Composable
@@ -36,19 +38,19 @@ fun ShowResultScreen(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Твой результат",
-            color = Color.White.copy(alpha = 0.7f),
-            fontSize = 20.sp
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
             text = currentSet.label,
             color = Color.White,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(
+            text = "Твой результат:",
+            color = Color.White.copy(alpha = 0.7f),
+            fontSize = 14.sp
         )
 
         Spacer(modifier = Modifier.height(32.dp))
@@ -77,7 +79,8 @@ fun ShowResultScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp),
-            shape = RoundedCornerShape(12.dp)
+            shape = RoundedCornerShape(12.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = MainColor, contentColor = Color.Black)
         ) {
             Text("Выбрать ещё раз", fontSize = 18.sp)
         }
@@ -89,7 +92,8 @@ fun ShowResultScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp),
-            shape = RoundedCornerShape(12.dp)
+            shape = RoundedCornerShape(12.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = MainColor, contentColor = Color.Black)
         ) {
             Text("К списку наборов", fontSize = 18.sp)
         }

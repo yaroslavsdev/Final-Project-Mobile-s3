@@ -69,7 +69,7 @@ fun MainScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp)
                 .height(52.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = MainColor)
+            colors = ButtonDefaults.buttonColors(containerColor = MainColor, contentColor = Color.Black)
         ) {
             Text(text = "+ Новый набор", fontSize = 18.sp)
         }
