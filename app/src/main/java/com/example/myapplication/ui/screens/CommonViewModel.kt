@@ -1,44 +1,45 @@
 package com.example.myapplication.ui.screens
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.myapplication.data.AppDatabase
 import com.example.myapplication.ui.components.SetCardData
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
-class CommonViewModel : ViewModel() {
-    private val _sets = MutableStateFlow(
-        listOf(
-            SetCardData("Во что поиграть?", listOf("1", "2", "3")),
-            SetCardData("Что посмотреть?", listOf("1", "2"))
-        )
+class CommonViewModel(application: Application) : AndroidViewModel(application) {
+    private val dao = AppDatabase.getDatabase(application).setDao()
+
+    val sets: StateFlow<List<SetCardData>> = dao.getAllSets().stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = emptyList()
     )
-    val sets: StateFlow<List<SetCardData>> = _sets
 
-    fun createNewSet(): Int {
-        val currentList = _sets.value.toMutableList()
-        currentList.add(SetCardData("Новый набор", emptyList()))
-        _sets.value = currentList
-        return currentList.lastIndex
-    }
-
-    fun updateSet(index: Int, newLabel: String, newOptions: List<String>) {
-        val currentList = _sets.value.toMutableList()
-        if (index in currentList.indices) {
-            currentList[index] = SetCardData(newLabel, newOptions)
-            _sets.value = currentList
+    fun createNewSet(onCreated: (Int) -> Unit) {
+        viewModelScope.launch {
+            val newId = dao.insertSet(SetCardData("Новый набор", emptyList()))
+            onCreated(newId.toInt())
         }
     }
 
-    fun deleteSet(index: Int) {
-        val currentList = _sets.value.toMutableList()
-        if (index in currentList.indices) {
-            currentList.removeAt(index)
-            _sets.value = currentList
+    fun updateSet(id: Int, newLabel: String, newOptions: List<String>) {
+        viewModelScope.launch {
+            dao.updateSet(SetCardData(label = newLabel, options = newOptions, id = id))
         }
     }
 
-    fun getRandomOption(index: Int): String {
-        val list = _sets.value.getOrNull(index)?.options ?: emptyList()
+    fun deleteSet(id: Int) {
+        viewModelScope.launch {
+            dao.deleteSetById(id)
+        }
+    }
+
+    fun getRandomOption(id: Int): String {
+        val list = sets.value.find { it.id == id }?.options ?: emptyList()
         if (list.isEmpty()) return ""
         return list.random()
     }

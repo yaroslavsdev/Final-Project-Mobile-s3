@@ -28,9 +28,11 @@ fun ShowResultScreen(
     viewModel: CommonViewModel
 ) {
     val sets by viewModel.sets.collectAsState()
-    val currentSet = sets.getOrNull(cardId) ?: return
+    val currentSet = sets.find { it.id == cardId } ?: return
 
-    var resultText by remember(cardId) { mutableStateOf(viewModel.getRandomOption(cardId)) }
+    var resultText by remember(cardId, currentSet.options) {
+        mutableStateOf(currentSet.options.randomOrNull() ?: "")
+    }
 
     Column(
         modifier = Modifier

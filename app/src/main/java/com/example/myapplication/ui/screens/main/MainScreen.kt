@@ -53,10 +53,10 @@ fun MainScreen(
                 modifier = Modifier.padding(vertical = 16.dp)
             )
         } else {
-            sets.forEachIndexed { id, item ->
+            sets.forEach { item ->
                 DrawSetCard(
                     currentCard = item,
-                    onCardClicked = { onItemClicked(id) }
+                    onCardClicked = { onItemClicked(item.id) }
                 )
             }
         }

@@ -28,7 +28,7 @@ fun EditSetScreen(
     viewModel: CommonViewModel
 ) {
     val sets by viewModel.sets.collectAsState()
-    val currentSet = sets.getOrNull(cardId) ?: return
+    val currentSet = sets.find { it.id == cardId } ?: return
 
     var labelText by remember(cardId) { mutableStateOf(currentSet.label) }
     var optionsList by remember(cardId) { mutableStateOf(currentSet.options) }

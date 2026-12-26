@@ -47,8 +47,9 @@ fun MainApplication() {
                     navController.navigate(Routes.Edit.route + "/$id")
                 },
                 onCreateClicked = {
-                    val newId = commonViewModel.createNewSet()
-                    navController.navigate(Routes.Edit.route + "/$newId")
+                    commonViewModel.createNewSet { newId ->
+                        navController.navigate(Routes.Edit.route + "/$newId")
+                    }
                 },
                 viewModel = commonViewModel
             )
