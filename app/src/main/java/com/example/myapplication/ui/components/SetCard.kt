@@ -56,7 +56,7 @@ fun DrawSetCard(currentCard: SetCardData, onCardClicked: () -> Unit) {
 
     Card(
         modifier = Modifier
-            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .padding(vertical = 4.dp)
             .fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(OptionColor),

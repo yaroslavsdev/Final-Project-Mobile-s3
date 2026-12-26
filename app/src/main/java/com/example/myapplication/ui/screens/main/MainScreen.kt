@@ -31,15 +31,16 @@ fun MainScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .verticalScroll(rememberScrollState())
-            .padding(vertical = 16.dp)
+            .padding(top = 12.dp, bottom = 24.dp, start = 12.dp, end = 12.dp)
     ) {
         Text(
             text = "Мои наборы",
             color = Color.White,
             fontWeight = FontWeight.Bold,
-            fontSize = 30.sp,
-            modifier = Modifier.padding(horizontal = 12.dp)
+            fontSize = 30.sp
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -49,7 +50,7 @@ fun MainScreen(
                 text = "Список пуст. Создайте свой первый набор!",
                 color = Color.White.copy(alpha = 0.7f),
                 fontSize = 16.sp,
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp)
+                modifier = Modifier.padding(vertical = 16.dp)
             )
         } else {
             sets.forEachIndexed { id, item ->
@@ -67,7 +68,6 @@ fun MainScreen(
             shape = RoundedCornerShape(12.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp)
                 .height(52.dp),
             colors = ButtonDefaults.buttonColors(containerColor = MainColor, contentColor = Color.Black)
         ) {

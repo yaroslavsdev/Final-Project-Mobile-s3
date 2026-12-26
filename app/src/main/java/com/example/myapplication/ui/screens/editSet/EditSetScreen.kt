@@ -35,8 +35,10 @@ fun EditSetScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .verticalScroll(rememberScrollState())
-            .padding(vertical = 16.dp, horizontal = 12.dp)
+            .padding(top = 12.dp, bottom = 24.dp, start = 12.dp, end = 12.dp)
     ) {
         TextButton(onClick = onBackClicked) {
             Text(text = "Назад", color = Color.White, fontSize = 18.sp)
