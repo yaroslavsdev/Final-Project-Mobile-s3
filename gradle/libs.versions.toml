@@ -10,10 +10,15 @@ kotlin = "2.2.10"
 composeBom = "2026.02.01"
 navigationRuntimeKtx = "2.10.2"
 navigationCompose = "2.10.2"
+roomVersion = "2.8.5"
 uiText = "1.13.1"
+ksp = "2.3.6"
+room = "2.8.5"
 
 [libraries]
+androidx-compose-material-icons-core = { module = "androidx.compose.material:material-icons-core" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "roomVersion" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
@@ -34,4 +39,4 @@ androidx-compose-ui-text = { group = "androidx.compose.ui", name = "ui-text", ve
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

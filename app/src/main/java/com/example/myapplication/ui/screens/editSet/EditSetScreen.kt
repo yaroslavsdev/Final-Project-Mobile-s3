@@ -4,12 +4,15 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.myapplication.ui.screens.CommonViewModel
@@ -40,9 +43,23 @@ fun EditSetScreen(
             .verticalScroll(rememberScrollState())
             .padding(top = 12.dp, bottom = 24.dp, start = 12.dp, end = 12.dp)
     ) {
-        TextButton(onClick = onBackClicked) {
+        TextButton(
+            onClick = onBackClicked,
+            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp),
+            modifier = Modifier.align(Alignment.Start)
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = null,
+                tint = Color.White,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+
             Text(text = "Назад", color = Color.White, fontSize = 18.sp)
         }
+
+        Spacer(modifier = Modifier.height(4.dp))
 
         Text(
             text = "Редактирование",
@@ -116,7 +133,7 @@ fun EditSetScreen(
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.height(52.dp)
                 ) {
-                    Text("X", color = Color.White)
+                    Text("x", color = Color.White, fontSize = 22.sp, textAlign = TextAlign.Center)
                 }
             }
         }
@@ -162,7 +179,7 @@ fun EditSetScreen(
                 modifier = Modifier.height(52.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = BackgroundColor2, contentColor = Color.White)
             ) {
-                Text("+")
+                Text(text = "+", fontSize = 22.sp, textAlign = TextAlign.Center)
             }
         }
 
@@ -226,7 +243,7 @@ fun EditSetScreen(
                 .fillMaxWidth()
                 .height(50.dp),
             shape = RoundedCornerShape(12.dp),
-             colors = ButtonDefaults.buttonColors(containerColor = ErrorColor)
+            colors = ButtonDefaults.buttonColors(containerColor = ErrorColor)
         ) {
             Text("Удалить набор", fontSize = 16.sp, color = Color.White)
         }
